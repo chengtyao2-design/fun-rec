@@ -197,12 +197,16 @@ def build_eges_model(feature_columns, model_config):
 
     # 推断词表大小
     item_vocab_size = feature_dict.get("movie_id") or feature_dict.get("movieId") or 0
-    if not isinstance(item_vocab_size, int):
+    if isinstance(item_vocab_size, dict):
         # 兼容可能的dict形式
         item_vocab_size = len(item_vocab_size) + 1
+    else:
+        item_vocab_size = int(item_vocab_size)
     genre_vocab_size = feature_dict.get("genres", 0)
-    if not isinstance(genre_vocab_size, int):
+    if isinstance(genre_vocab_size, dict):
         genre_vocab_size = len(genre_vocab_size) + 1
+    else:
+        genre_vocab_size = int(genre_vocab_size)
 
     # 输入层
     inputs = {
